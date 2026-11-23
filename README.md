@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Motion Graphics Skills for Claude" width="100%">
+<img src="assets/title.svg" alt="Claude Editing Skills" width="100%">
 
 <h3>Give your videos a signature look in one message.</h3>
 
