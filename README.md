@@ -8,7 +8,7 @@
 
 <p>
 <img src="https://img.shields.io/badge/Claude-plugin-D97757?style=for-the-badge" alt="Claude plugin">
-<img src="https://img.shields.io/badge/skills-79-262624?style=for-the-badge" alt="skills">
+<img src="https://img.shields.io/badge/skills-83-262624?style=for-the-badge" alt="skills">
 <img src="https://img.shields.io/badge/Google_Flow-prompts-4285F4?style=for-the-badge" alt="Google Flow prompts">
 <img src="https://img.shields.io/badge/license-MIT-2f7d5b?style=for-the-badge" alt="MIT">
 <a href="https://github.com/pihu26112005/claude-editing-skills/stargazers"><img src="https://img.shields.io/github/stars/pihu26112005/claude-editing-skills?style=for-the-badge&color=D97757" alt="stars"></a>
@@ -18,8 +18,6 @@
 
 <img src="assets/hero.png" alt="Examples of the styles and captions" width="94%">
 
-<p><sub>Free and open source. If a style saves you an evening of editing, a <a href="https://github.com/pihu26112005/claude-editing-skills/stargazers">star</a> helps other creators find it.</sub></p>
-
 </div>
 
 ---
@@ -28,10 +26,8 @@
 
 - [Skill catalog](#skill-catalog)
 - [Install](#install)
-- [Usage](#usage)
 - [Google Flow prompts](#google-flow-prompts)
 - [Repository structure](#repository-structure)
-- [Contributing](#contributing)
 - [License](#license)
 
 ---
@@ -43,6 +39,7 @@
 | **Motion Styles** | A complete look: layouts, cards, transitions, graphics and captions around your footage. | your video, and optionally its script |
 | **Dynamic Captions** | A caption system only: type, timing and emphasis over your untouched footage. | your video, and optionally its script |
 | **Motion Graphics** | A ready-made animated graphic (diagram, chart, explainer) built from your own text, images and colours. | your text or script, and images |
+| **AI Generated** | Prompt packs and reels for AI video: painted stick-figure stories, model and product showcases, website and skills showcases, an editor-window view of your edit. | photos, clips, links and details |
 
 Click a preview to open the skill. Every skill is one folder, `skills/<number>-<category>-<name>/`.
 
@@ -134,9 +131,9 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 
 <div align="center">
 <a href="skills/64-graphics-tabletop-card-fan/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/64-graphics-tabletop-card-fan.gif" width="23%" alt=""></a>
-<a href="skills/75-graphics-clipped-photo-desk/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/75-graphics-clipped-photo-desk.gif" width="23%" alt=""></a>
-<a href="skills/85-graphics-twin-swoosh-callouts/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/85-graphics-twin-swoosh-callouts.gif" width="23%" alt=""></a>
-<a href="skills/99-graphics-slip-surface-cuts/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/99-graphics-slip-surface-cuts.gif" width="23%" alt=""></a>
+<a href="skills/77-graphics-pop-up-post-card/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/77-graphics-pop-up-post-card.gif" width="23%" alt=""></a>
+<a href="skills/86-graphics-macro-screen-query-pan/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/86-graphics-macro-screen-query-pan.gif" width="23%" alt=""></a>
+<a href="skills/107-graphics-tilted-page-ink-chain/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/107-graphics-tilted-page-ink-chain.gif" width="23%" alt=""></a>
 </div>
 
 <details open>
@@ -173,6 +170,27 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 | 163 | [**Scrubline Clip Card**](skills/163-graphics-scrubline-clip-card/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/163-graphics-scrubline-clip-card.gif" width="240" alt="Scrubline Clip Card demo">](skills/163-graphics-scrubline-clip-card/#results) | A rounded clip card under an app window whose chat turns into a ticking checklist, with a counting timecode and a playhead sweeping a filmstrip and waveform timeline (9:16) | 1 clip + 5 rows + window texts |
 | 165 | [**Tick-Off Tool List**](skills/165-graphics-tick-off-tool-list/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/165-graphics-tick-off-tool-list.gif" width="240" alt="Tick-Off Tool List demo">](skills/165-graphics-tick-off-tool-list/#results) | An app-style checklist page: five rows with icon tiles, names and role lines rise in, then each checkbox pops and draws a tick in turn (9:16) | title + 5 rows |
 | 166 | [**Focus Pill Folder Tree**](skills/166-graphics-focus-pill-folder-tree/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/166-graphics-focus-pill-folder-tree.gif" width="240" alt="Focus Pill Folder Tree demo">](skills/166-graphics-focus-pill-folder-tree/#results) | A project folder tree where the other folders dim and an outlined focus pill hops to a typed-in sub-folder, a thumbnail file and a second sub-folder while the camera follows (9:16) | folder names + 1 thumbnail |
+
+</details>
+
+### AI Generated
+
+<div align="center">
+<a href="skills/168-ai-ghibli-stickman-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/168-ai-ghibli-stickman-story.gif" width="23%" alt=""></a>
+<a href="skills/158-ai-art-patch-transform/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/158-ai-art-patch-transform.gif" width="23%" alt=""></a>
+<a href="skills/153-ai-model-pose-reel/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/153-ai-model-pose-reel.gif" width="23%" alt=""></a>
+<a href="skills/155-ai-website-showcase-reel/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/155-ai-website-showcase-reel.gif" width="23%" alt=""></a>
+</div>
+
+<details open>
+<summary><b>Browse all AI generated skills</b></summary>
+
+| # | Reel | Preview | What it makes | You provide |
+|---|---|---|---|---|
+| 153 | [**Model Pose Reel**](skills/153-ai-model-pose-reel/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/153-ai-model-pose-reel.gif" width="240" alt="Model Pose Reel demo">](skills/153-ai-model-pose-reel/#results) | A ready-to-paste AI-video prompt set for a 10 s single-take reel: a model in the outfit flowing through natural poses on a locked-off camera, face cropped, from one photo | 1 photo of the model in the outfit |
+| 155 | [**Website Showcase Reel**](skills/155-ai-website-showcase-reel/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/155-ai-website-showcase-reel.gif" width="240" alt="Website Showcase Reel demo">](skills/155-ai-website-showcase-reel/#results) | A finished vertical short for any website: hook, site reveal, follow ask, Google-style search typing the address, feature showcase from your own media, comment-for-link CTA | link + site info + your images or recordings |
+| 158 | [**Art Patch Transform**](skills/158-ai-art-patch-transform/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/158-ai-art-patch-transform.gif" width="240" alt="Art Patch Transform demo">](skills/158-ai-art-patch-transform/#results) | Hand-cut windows on your normal video where the live footage is redrawn as a different illustrated art style in each (gouache poster, halftone print, sunset gradient), with moving objects crossing from photo into art without a seam | your short video |
+| 168 | [**Ghibli Stickman Story**](skills/168-ai-ghibli-stickman-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/168-ai-ghibli-stickman-story.gif" width="240" alt="Ghibli Stickman Story demo">](skills/168-ai-ghibli-stickman-story/#results) | An original wordless short story plus every ready-to-paste Google Flow prompt to make it as a hand-painted Studio-Ghibli-style film: gouache scenery, flat cel colour and a simple ink stick-figure hero kept identical across 8-second clips | a story idea or topic (or nothing: Claude decides) |
 
 </details>
 
@@ -217,24 +235,6 @@ Editing videos locally needs Python 3 with Pillow and NumPy, and `ffmpeg`.
 
 ---
 
-## Usage
-
-Attach your video (or give its path) and name the skill, or just describe the look. Examples:
-
-```
-/motion-graphics-skills:12-style-marker-notes  edit talk.mp4 into a 9:16 reel, keywords: focus, habits, sleep
-```
-```
-Add Orchid Halo captions to interview.mp4, highlight the words "free" and "today"
-```
-```
-Make a Cursor Morph Widget graphic with the labels Upload, Render, Share in teal
-```
-
-Claude asks for anything missing, then renders a finished video next to yours. Your footage is never altered; only captions, cards and graphics are added around it. No Claude Code? Ask for the Google Flow prompt instead.
-
----
-
 ## Google Flow prompts
 
 Not using Claude? Every skill also ships as one copy-paste prompt for Google Flow, in `google_flow_prompts/<same-folder-name>/prompt.md`.
@@ -259,12 +259,6 @@ Existing captions in your video are removed first, so the old and the new words 
 ```
 
 Demo videos and GIFs live in the public [motion-graphics-skills-media](https://github.com/pihu26112005/motion-graphics-skills-media) repo.
-
----
-
-## Contributing
-
-Bug reports, style requests and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
