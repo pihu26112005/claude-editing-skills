@@ -8,7 +8,7 @@
 
 <p>
 <img src="https://img.shields.io/badge/Claude-plugin-D97757?style=for-the-badge" alt="Claude plugin">
-<img src="https://img.shields.io/badge/skills-85-262624?style=for-the-badge" alt="skills">
+<img src="https://img.shields.io/badge/skills-86-262624?style=for-the-badge" alt="skills">
 <img src="https://img.shields.io/badge/Google_Flow-prompts-4285F4?style=for-the-badge" alt="Google Flow prompts">
 <img src="https://img.shields.io/badge/license-MIT-2f7d5b?style=for-the-badge" alt="MIT">
 <a href="https://github.com/pihu26112005/claude-editing-skills/stargazers"><img src="https://img.shields.io/github/stars/pihu26112005/claude-editing-skills?style=for-the-badge&color=D97757" alt="stars"></a>
@@ -50,10 +50,10 @@
 ### AI Generated
 
 <div align="center">
+<a href="skills/171-ai-90s-slapstick-cartoon/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="23%" alt=""></a>
 <a href="skills/170-ai-deadpan-3d-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="23%" alt=""></a>
 <a href="skills/169-ai-one-take-ink-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/169-ai-one-take-ink-story.gif" width="23%" alt=""></a>
 <a href="skills/168-ai-ghibli-stickman-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/168-ai-ghibli-stickman-story.gif" width="23%" alt=""></a>
-<a href="skills/158-ai-art-patch-transform/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/158-ai-art-patch-transform.gif" width="23%" alt=""></a>
 </div>
 
 <details open>
@@ -67,6 +67,7 @@
 | 168 | [**Ghibli Stickman Story**](skills/168-ai-ghibli-stickman-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/168-ai-ghibli-stickman-story.gif" width="240" alt="Ghibli Stickman Story demo">](skills/168-ai-ghibli-stickman-story/#results) | An original wordless short story told as a hand-painted Studio-Ghibli-style film (gouache scenery, flat cel colour, a simple ink stick-figure hero kept identical across 8-second clips): the ready-to-paste Google Flow prompt pack, or Claude generates the clips in your Flow and assembles the finished MP4 | prompts or generate + a story idea or topic (or nothing: Claude decides) |
 | 169 | [**One-Take Ink Story**](skills/169-ai-one-take-ink-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/169-ai-one-take-ink-story.gif" width="240" alt="One-Take Ink Story demo">](skills/169-ai-one-take-ink-story/#results) | Your storyline as a hand-inked cartoon short with no cuts: detailed Google Flow prompts, one per 15 s, where the camera flies through an eye, a gleam or a flame into the next scene, with caricature characters, narrator and captions | your storyline + 2 to 5 style screenshots |
 | 170 | [**Deadpan 3D Story**](skills/170-ai-deadpan-3d-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="240" alt="Deadpan 3D Story demo">](skills/170-ai-deadpan-3d-story/#results) | A finished 3D comedy short: a straight-faced narrator gives how-to advice and motion-capture 3D actors act out every line literally, steps escalating to a twist ending; script, shots, neural voice, sound and captions all made by Claude in code, no video model | a topic, or nothing |
+| 171 | [**90s Slapstick Cartoon**](skills/171-ai-90s-slapstick-cartoon/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="240" alt="90s Slapstick Cartoon demo">](skills/171-ai-90s-slapstick-cartoon/#results) | A wordless 1990s TV-cartoon chase from one idea: a lanky scheming hunter, a small smug target, escalating slapstick gags (smear-frame runs, swaps, clotheslines, water blasts, dizzy stars) and an iris-out ending, as ready-to-paste Google Flow prompts with locked cast and style | a story idea, or nothing |
 
 </details>
 
