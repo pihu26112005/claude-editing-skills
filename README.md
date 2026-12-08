@@ -14,7 +14,7 @@
 <a href="https://github.com/pihu26112005/claude-editing-skills/stargazers"><img src="https://img.shields.io/github/stars/pihu26112005/claude-editing-skills?style=for-the-badge&color=D97757" alt="stars"></a>
 </p>
 
-<p><b><a href="https://motion-graphics-skills.vercel.app">Website</a></b> &nbsp;·&nbsp; <a href="https://motion-graphics-skills.vercel.app/setup/">Setup guide</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#skill-catalog">Catalog</a> &nbsp;·&nbsp; <a href="#google-flow-prompts">Google Flow prompts</a></p>
+<p><b><a href="https://motion-graphics-skills.vercel.app">Website</a></b> &nbsp;·&nbsp; <a href="https://motion-graphics-skills.vercel.app/setup/">Setup guide</a> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="LOCKED.md">Locked skills</a> &nbsp;·&nbsp; <a href="#skill-catalog">Catalog</a> &nbsp;·&nbsp; <a href="#google-flow-prompts">Google Flow prompts</a></p>
 
 <img src="assets/hero.png" alt="Examples of the AI generated skills, motion styles, motion graphics and captions" width="94%">
 
@@ -29,7 +29,7 @@
   - [Motion Styles](#motion-styles)
   - [Motion Graphics](#motion-graphics)
   - [Dynamic Captions](#dynamic-captions)
-  - [Motion Photos](#motion-photos)
+  - [Locked skills](#locked-skills)
 - [Install](#install)
 - [Google Flow prompts](#google-flow-prompts)
 - [Repository structure](#repository-structure)
@@ -46,7 +46,6 @@
 | **Motion Graphics** | A ready-made animated graphic (diagram, chart, explainer) built from your own text, images and colours. | your text or script, and images |
 | **Dynamic Captions** | A caption system only: type, timing and emphasis over your untouched footage. | your video, and optionally its script |
 
-Click a preview to open the skill. Every skill is one folder, `skills/<number>-<category>-<name>/`.
 
 ### AI Generated
 
@@ -58,7 +57,7 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 </div>
 
 <details open>
-<summary><b>Browse all AI generated skills</b></summary>
+<summary><b>Click here to browse all AI generated skills</b></summary>
 
 | # | Reel | Preview | What it makes | You provide |
 |---|---|---|---|---|
@@ -71,6 +70,10 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 
 </details>
 
+<br>
+
+<hr>
+
 ### Motion Styles
 
 <div align="center">
@@ -80,8 +83,8 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 <a href="skills/57-style-ios-widgets/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/57-style-ios-widgets.gif" width="23%" alt=""></a>
 </div>
 
-<details open>
-<summary><b>Browse all motion styles</b></summary>
+<details>
+<summary><b>Click here to browse all motion styles</b></summary>
 
 | # | Style | Preview | Signature moments | Works with |
 |---|---|---|---|---|
@@ -113,6 +116,10 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 
 </details>
 
+<br>
+
+<hr>
+
 ### Motion Graphics
 
 <div align="center">
@@ -122,8 +129,8 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 <a href="skills/107-graphics-tilted-page-ink-chain/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/107-graphics-tilted-page-ink-chain.gif" width="23%" alt=""></a>
 </div>
 
-<details open>
-<summary><b>Browse all motion graphics</b></summary>
+<details>
+<summary><b>Click here to browse all motion graphics</b></summary>
 
 | # | Graphic | Preview | What it shows | You provide |
 |---|---|---|---|---|
@@ -159,6 +166,10 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 
 </details>
 
+<br>
+
+<hr>
+
 ### Dynamic Captions
 
 <div align="center">
@@ -168,8 +179,8 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 <a href="skills/130-caption-whisper-blob/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/130-caption-whisper-blob.gif" width="23%" alt=""></a>
 </div>
 
-<details open>
-<summary><b>Browse all dynamic captions</b></summary>
+<details>
+<summary><b>Click here to browse all dynamic captions</b></summary>
 
 | # | Caption | Preview | Signature moments | Works with |
 |---|---|---|---|---|
@@ -200,6 +211,14 @@ Click a preview to open the skill. Every skill is one folder, `skills/<number>-<
 | 144 | [**Ring Chip Script**](skills/144-caption-ring-chip-script/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/144-caption-ring-chip-script.gif" width="240" alt="Original vs after Claude">](skills/144-caption-ring-chip-script/#results) | One low line of small hand-lettered white words per phrase, the key word on a solid rounded cyan chip in marker lettering and one other word circled by a loose violet hand-drawn ring | video + captions · image + text · script |
 
 </details>
+
+<br>
+
+<hr>
+
+### Locked skills
+
+**84 more skills are locked.** See their previews in [LOCKED.md](LOCKED.md).
 
 ---
 
