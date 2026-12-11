@@ -99,6 +99,14 @@ export const EXPR = {
   sleepy: { eyes: 'half', brow: -0.1, mouth: 'flat' },
   smug: { eyes: 'half', brow: 0.1, mouth: 'smirk' },
   think: { eyes: 'round', brow: [0.45, -0.2], mouth: 'flat', look: [0.5, 0.5] },
+  scared: { eyes: 'wide', brow: 0.75, mouth: 'grit', irisK: 0.7 },
+  relieved: { eyes: 'closed', brow: 0.35, mouth: 'smile', sweat: true },
+  calm: { eyes: 'closed', brow: 0.1, mouth: 'smile' },
+  deadpan: { eyes: 'half', brow: 0, mouth: 'flat' },
+  focus: { eyes: 'half', brow: -0.55, mouth: 'tongue' },
+  yell: { eyes: 'half', brow: 0.05, mouth: 'o' },
+  grumble: { eyes: 'squint', brow: -0.8, mouth: 'frown' },
+  beam: { eyes: 'happy', brow: 0.3, mouth: 'laugh' },
 };
 
 function drawFace(g, S, ex, spec, look = [0, 0], blink = 0) {
@@ -177,6 +185,8 @@ function drawFace(g, S, ex, spec, look = [0, 0], blink = 0) {
     }
     case 'o': g.beginPath(); g.ellipse(mx, my, 7 * mw, 10 * u, 0, 0, TAU); g.fill(); g.stroke(); break;
     case 'smallo': g.beginPath(); g.ellipse(mx, my, 4 * mw, 5 * u, 0, 0, TAU); g.fill(); g.stroke(); break;
+    case 'grit': { g.fillStyle = '#fbf8f2'; g.beginPath(); g.roundRect(mx - 22 * mw, my - 7 * u, 44 * mw, 14 * u, 4 * u); g.fill(); g.stroke(); g.lineWidth = lw * 0.6; g.beginPath(); g.moveTo(mx - 22 * mw, my); g.lineTo(mx + 22 * mw, my); for (let i = -3; i <= 3; i++) { g.moveTo(mx + i * 6 * mw, my - 7 * u); g.lineTo(mx + i * 6 * mw, my + 7 * u); } g.stroke(); break; }
+    case 'tongue': { g.beginPath(); g.moveTo(mx - 10 * mw, my); g.quadraticCurveTo(mx, my + 2 * u, mx + 10 * mw, my - 1 * u); g.stroke(); g.fillStyle = '#e0707a'; g.beginPath(); g.ellipse(mx + 7 * mw, my + 5 * u, 5.5 * mw, 6 * u, 0.3, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.moveTo(mx + 7 * mw, my + 1 * u); g.lineTo(mx + 7.5 * mw, my + 6 * u); g.stroke(); break; }
     case 'teeth': { g.fillStyle = '#fbf8f2'; g.beginPath(); g.roundRect(mx - 13 * mw, my - 5 * u, 26 * mw, 10 * u, 3 * u); g.fill(); g.stroke(); g.lineWidth = lw * 0.6; g.beginPath(); g.moveTo(mx - 13 * mw, my); g.lineTo(mx + 13 * mw, my); for (let i = -2; i <= 2; i++) { g.moveTo(mx + i * 5 * mw, my - 5 * u); g.lineTo(mx + i * 5 * mw, my + 5 * u); } g.stroke(); break; }
   }
   // moustache (drawn over the mouth)
@@ -207,6 +217,11 @@ function hat(spec, head, H, W) {
     case 'boater': brim(r * 1.9, 0.012); mk(lathe(pill(r * 1.0, r * 1.0, 0.075, 0.004, 0.012), 40), mat, hg); break;
     case 'cap': { mk(lathe([[0, 0], [r * 1.02, 0], [r * 1.1, 0.06], [r * 1.05, 0.085], [0, 0.09]], 40), mat, hg); const v = mk(new THREE.CylinderGeometry(r * 0.9, r * 0.9, 0.012, 32, 1, false, -0.9, 1.8), std({ color: spec.hat.visor ?? '#1b1b20' }), hg, 0, 0.004, 0.06, 0.7); v.scale.set(1, 1, 0.9); v.rotation.x = 0.12; break; }
     case 'flatcap': { const m = mk(lathe([[0, 0], [r * 1.06, 0], [r * 1.12, 0.04], [r * 0.9, 0.08], [0, 0.085]], 40), mat, hg); m.scale.set(1, 1, 1.12); m.position.z = 0.02; break; }
+    case 'service': { // military service cap: soft crown wider than the band, short dark visor, optional badge
+      mk(lathe([[0, 0], [r * 1.03, 0], [r * 1.04, 0.05], [r * 1.22, 0.11], [r * 1.18, 0.135], [0, 0.14]], 40), mat, hg, 0, 0, 0.01);
+      const v = mk(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.014, 32, 1, false, -0.85, 1.7), std({ color: spec.hat.visor ?? '#2a2118', roughness: 0.4 }), hg, 0, 0.005, 0.05, 0.7); v.scale.set(1, 1, 0.75); v.rotation.x = 0.28;
+      if (spec.hat.badge) { const b = mk(new THREE.CircleGeometry(0.028, 5), std({ color: spec.hat.badge, metalness: 0.6, roughness: 0.35 }), hg, 0, 0.075, r * 1.13, 0); b.rotation.x = -0.45; }
+      break; }
     case 'lady': brim(r * 1.35, 0.012); mk(lathe(pill(r * 0.92, r * 0.88, 0.08, 0.005, 0.02), 40), mat, hg); break;
   }
   if (band) { const h = spec.hat.type === 'top' ? 0.035 : 0.025; mk(lathe([[r * 1.025, 0], [r * 1.03, h], [0, h]].map(([a, b]) => [a + (spec.hat.type === 'top' ? 0.003 : 0), b]), 40, Math.PI, TAU).translate(0, spec.hat.type === 'cap' ? 0.012 : 0.012, 0), std({ color: band }), hg, 0, 0, 0, 0); }
@@ -217,7 +232,7 @@ function hat(spec, head, H, W) {
 function garment(spec, h) {
   const T = spec.top, W = 1024, Hh = 1024;
   return ctex(W, Hh, (g) => {
-    fabric(g, W, Hh, T.color, { pattern: T.pattern, seed: spec.seed ?? 3, plaid: T.plaid });
+    fabric(g, W, Hh, T.color, { pattern: T.pattern, seed: spec.seed ?? 3, plaid: T.plaid, fleck: spec.fleck ?? 0.22 });
     const cx = W / 2, top = 0, k = W / 1024; g.lineJoin = 'round';
     const L = (x) => cx + x * k, Yp = (y) => y * Hh; // y from top 0..1 of the garment height
     const vDepth = T.vDepth ?? 0.42 * (0.62 / h);
@@ -233,7 +248,10 @@ function garment(spec, h) {
     // collar points
     g.fillStyle = '#f7f3ec'; g.strokeStyle = '#1b1411'; g.lineWidth = 4;
     for (const s of [-1, 1]) { g.beginPath(); g.moveTo(L(s * 4), Yp(0.0)); g.lineTo(L(s * 66), Yp(0.0)); g.lineTo(L(s * 40), Yp(0.12)); g.lineTo(L(s * 6), Yp(0.05)); g.closePath(); g.fill(); g.stroke(); }
-    if (T.kind === 'shirt') return;
+    if (T.placket) { g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(L(0), Yp(0.12)); g.lineTo(L(0), Hh); g.stroke(); g.fillStyle = shade(T.color, -0.25); for (let y = 0.2; y < 0.95; y += 0.14) { g.beginPath(); g.arc(L(0), Yp(y), 7, 0, TAU); g.fill(); } }
+    if (T.zip) { g.strokeStyle = '#2a241c'; g.lineWidth = 6; g.beginPath(); g.moveTo(L(0), Yp(0.08)); g.lineTo(L(0), Hh); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.setLineDash([6, 6]); g.stroke(); g.setLineDash([]); }
+    if (T.pockets) { g.strokeStyle = '#1b1411'; g.lineWidth = 4; for (const sd of [-1, 1]) { const x0 = L(sd * 112) - 56, y0 = Yp(T.pocketY ?? 0.2); g.fillStyle = shade(T.color, -0.04); g.fillRect(x0, y0, 112, Yp(0.2)); g.strokeRect(x0, y0, 112, Yp(0.2)); g.fillStyle = shade(T.color, -0.1); g.beginPath(); g.moveTo(x0 - 4, y0 - 4); g.lineTo(x0 + 116, y0 - 4); g.lineTo(x0 + 116, y0 + Yp(0.07)); g.lineTo(x0 + 56, y0 + Yp(0.09)); g.lineTo(x0 - 4, y0 + Yp(0.07)); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#efe6cf'; g.beginPath(); g.arc(x0 + 56, y0 + Yp(0.065), 7, 0, TAU); g.fill(); g.stroke(); } }
+    if (T.kind === 'shirt') { if (T.belt) { const y = Yp(T.belt); g.fillStyle = T.beltColor ?? '#6a5434'; g.fillRect(0, y, W, 24); g.strokeStyle = '#1b1411'; g.lineWidth = 3; g.strokeRect(-4, y, W + 8, 24); g.fillStyle = '#d8c27a'; g.fillRect(L(-16), y - 3, 32, 30); g.strokeRect(L(-16), y - 3, 32, 30); } return; }
     // lapels
     const lap = T.lapel ?? shade(T.color, -0.08);
     g.fillStyle = lap; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(L(s * 70), 0); g.lineTo(L(s * 125), Yp(0.04)); g.lineTo(L(s * 92), Yp(vDepth * 0.45)); g.lineTo(L(s * 108), Yp(vDepth * 0.55)); g.lineTo(L(0), Yp(vDepth + 0.02)); g.closePath(); g.fill(); g.stroke(); }
@@ -286,25 +304,30 @@ export class Peg {
     // hair
     if (s.hair) this.hairMesh = this.buildHair(s.hair, H, W);
     if (s.hat) this.hat = hat(s, this.head, H, W);
+    if (s.headset) { // headphones: two ear cups joined by a band over the crown (over a hat if there is one)
+      const hm = std({ color: s.headset, roughness: 0.5 }), hs = G(this.head, 0, H * 0.5, 0), top = s.hat ? H * (s.hatY ?? 0.9) - H * 0.5 + 0.09 : H * 0.52;
+      for (const sd of [-1, 1]) { const c = mk(new THREE.CylinderGeometry(0.06, 0.06, 0.045, 20), hm, hs, sd * (W * 0.5 + 0.022), 0, -0.005, 0.8); c.rotation.z = Math.PI / 2; }
+      const b = mk(new THREE.TorusGeometry(W * 0.53, 0.013, 6, 24, Math.PI), hm, hs, 0, 0, -0.01, 0.6); b.scale.y = top / (W * 0.53); this.headsetMesh = hs;
+    }
     // arms
-    const sleeve = std({ map: ctex(256, 256, (g, w, hh) => fabric(g, w, hh, s.sleeve ?? top.color, { pattern: top.pattern === 'plaid' ? 'plaid' : top.pattern, seed: 4, plaid: top.plaid })), roughness: 0.95 });
+    const sleeve = std({ map: ctex(256, 256, (g, w, hh) => fabric(g, w, hh, s.sleeve ?? top.color, { pattern: top.pattern === 'plaid' ? 'plaid' : top.pattern, seed: 4, plaid: top.plaid, fleck: s.fleck ?? 0.22 })), roughness: 0.95 });
     const skinM = std({ color: s.skin, roughness: 0.85 });
     this.arms = {};
     for (const [side, sx] of [['L', 1], ['R', -1]]) {
       const sh = G(this.hips, sx * (tr + 0.006), th - 0.075, 0); const ua = s.armLen ?? 0.3;
-      stick(0.019, ua, sleeve, sh); const el = G(sh, 0, -ua, 0); stick(0.018, ua * 0.95, sleeve, el, 0.9);
+      stick(s.armR ?? 0.019, ua, sleeve, sh); const el = G(sh, 0, -ua, 0); stick((s.armR ?? 0.019) * 0.95, ua * 0.95, sleeve, el, 0.9);
       const hand = G(el, 0, -ua * 0.95, 0);
       const hp = []; for (let i = 0; i <= 12; i++) { const t = i / 12; hp.push([0.026 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.7)), 0.8) * (1 - 0.35 * t) + 0.001, -t * 0.085]); }
       mk(lathe(hp, 14), skinM, hand, 0, 0.01, 0, 0.5);
       this.arms[side] = { sh, el, hand, len: [ua, ua * 0.95 + 0.06], sx };
     }
     // legs
-    const pants = std({ map: ctex(256, 256, (g, w, hh) => fabric(g, w, hh, s.legs ?? (top.kind === 'jacket' ? top.color : '#2a2a2e'), { pattern: s.legPattern ?? (top.pattern === 'plaid' && !s.legs ? 'plaid' : 'tweed'), seed: 6, plaid: top.plaid })), roughness: 0.95 });
+    const pants = std({ map: ctex(256, 256, (g, w, hh) => fabric(g, w, hh, s.legs ?? (top.kind === 'jacket' ? top.color : '#2a2a2e'), { pattern: s.legPattern ?? (top.pattern === 'plaid' && !s.legs ? 'plaid' : 'tweed'), seed: 6, plaid: top.plaid, fleck: s.fleck ?? 0.22 })), roughness: 0.95 });
     const shoe = std({ color: s.shoes ?? '#151314', roughness: 0.5 });
     this.legs = {};
     for (const [side, sx] of [['L', 1], ['R', -1]]) {
       const hip = G(this.hips, sx * (s.legGap ?? 0.055), 0.02, 0); const l1 = legLen * 0.5, l2 = legLen * 0.5;
-      stick(0.024, l1 + 0.02, pants, hip); const knee = G(hip, 0, -l1, 0); stick(0.022, l2 - 0.02, pants, knee, 0.9);
+      stick(s.legR ?? 0.024, l1 + 0.02, pants, hip); const knee = G(hip, 0, -l1, 0); stick((s.legR ?? 0.024) * 0.92, l2 - 0.02, pants, knee, 0.9);
       const foot = G(knee, 0, -l2 + 0.012, 0); const f = mk(new THREE.SphereGeometry(0.05, 18, 10), shoe, foot, 0, 0, 0.025, 0.6); f.scale.set(0.55, 0.28, 1);
       this.legs[side] = { hip, knee, foot, len: [l1, l2], sx };
     }
@@ -329,6 +352,10 @@ export class Peg {
     } else if (hs.type === 'bun') {
       mk(shell(Math.PI / 2, 0.45, 0, TAU, 1.05), m, grp, 0, 0, -0.004, 0.9);
       mk(new THREE.SphereGeometry(0.06, 16, 12), m, grp, 0, H * 0.95, -W * 0.38, 0.9);
+    } else if (hs.type === 'bowl') { // a full fringe across the forehead, sides down to the ears (worn under a cap)
+      mk(shell(Math.PI / 2, 0.7, 0, TAU, 1.05), m, grp, 0, 0.004, -0.004, 0.9);
+      mk(shell(0.9, hs.low ?? 0.36, -1.25, 2.5, 1.06), m, grp, 0, 0, 0, 0.9);
+      mk(shell(0.9, -0.05, 1.05, TAU - 2.1, 1.05), m, grp, 0, 0, -0.004, 0.9);
     } else if (hs.type === 'short') {
       mk(shell(Math.PI / 2, 0.5, 0, TAU, 1.04), m, grp, 0, 0, -0.006, 0.9);
     }

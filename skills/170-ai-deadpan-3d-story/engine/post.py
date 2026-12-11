@@ -1,7 +1,7 @@
 """post.py reels/<slug> <work>: burn captions + mix voice, ambience beds and hits -> <work>/final.mp4.
 Everything is synthesised, no sound files needed: beds (plaza birds/murmur, rain, crowd claps, time-lapse ticks, dusk) and hits
 (thud, whoosh, riser, pop, sting, clop, chalk, card, leaves, roll, lowhit...). Beds also: pizz/pizz2 storybook music, drone, murmur.
-"captions": "none" in sound.json skips the caption burn. Beds take "sync": true (run on the reel clock, so music sections
+"captions": "none" in sound.json skips the caption burn; capSize/capMarginV/capOutline/capShadow restyle them; "title": {text, from, to, y, size} adds a top title card. Beds take "sync": true (run on the reel clock, so music sections
 crossfade without restarting the bar) and "fade": seconds or [in, out]. CRF=<n> sets the final video quality (default 17). A hit can also name a WAV with "file" (looked up in $REEL_FX or next to sound.json).
 Times in sound.json: seconds, "end", "<line>.start|end[+-x]" or "<line>.<word index>[+-x]"."""
 import json, re, subprocess, sys, os
@@ -50,6 +50,17 @@ def bed(kind, n):
     if kind == 'music': return music(n)
     if kind in ('pizz', 'pizz2'): return pizz(n, kind == 'pizz2')
     if kind == 'drone': t = np.arange(n) / SR; return low(sum(np.sin(2 * np.pi * f * t + k) for k, f in enumerate((55, 55.4, 82.4, 110))), 400) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.25 * t)) + low(w, 120) * 0.3
+    if kind == 'tense':  # low dark pad: slow-beating fifths with a steady mid tone, breathing filter
+        t = np.arange(n) / SR; x = sum(np.sin(2 * np.pi * f * t + k) * g for k, (f, g) in enumerate(((65.4, 1), (65.9, .8), (98, .6), (130.8, .35), (240, .22), (241.3, .18))))
+        return low(x, 420) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.11 * t)) + low(w, 160) * 0.25
+    if kind == 'engine':  # four radials heard from inside: low harmonic hum with a slow beat, plus filtered rush
+        t = np.arange(n) / SR; x = sum(np.sin(2 * np.pi * f * k * t) / k for f in (41.5, 42.2) for k in (1, 2, 3, 4)); return low(x, 380) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.7 * t)) + band(w, 120, 900) * 0.45
+    if kind == 'night':  # crickets and a soft wind
+        t = np.arange(n) / SR; cr = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 28 * t) > 0.3) * (np.sin(2 * np.pi * 0.9 * t) > -0.2) * 0.06
+        return low(w, 260) * 0.35 + cr + band(w, 400, 1400) * 0.04 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.08 * t))
+    if kind == 'fire':  # roaring flames with crackles
+        c = np.zeros(n); idx = R.integers(0, max(1, n - 400), max(1, n // 2400)); [c.__setitem__(slice(i, i + 400), c[i:i + 400] + band(R.standard_normal(400), 1500, 7000) * np.exp(-np.arange(400) / 60) * R.uniform(0.3, 1)) for i in idx]
+        return low(w, 500) * 0.6 * (0.8 + 0.2 * low(R.standard_normal(n), 2) * 8) + c * 1.4
     if kind == 'murmur': return band(sum(low(R.standard_normal(n), 3) * band(R.standard_normal(n), 250 + 90 * k, 900 + 150 * k) for k in range(5)), 200, 1600) + low(w, 300) * 0.2
 def tone(f, d, kind='pluck'):
     t = np.arange(int(SR * d)) / SR
@@ -96,9 +107,10 @@ for b in snd['beds']:
     mix[a:e] += x / (pk + 1e-9) * b['gain'] * 0.25
 LEN = {'thud': 0.9, 'whoosh': 0.8, 'riser': 2.2, 'pop': 0.15, 'sting': 1.6, 'clacks': 1.4, 'clank': 0.5, 'fridge': 0.6, 'ice': 0.5, 'whistle': 0.7, 'meow': 0.7, 'scratch': 0.6, 'boom': 1.6,
        'ooaa': 1.0, 'squish': 0.35, 'kaching': 1.0, 'choir': 1.6, 'piano': 2.5, 'trombone': 2.6, 'sip': 0.7, 'violin': 1.4, 'snare': 1.0, 'pat': 0.5, 'boing': 0.6, 'flip': 0.5, 'slam': 0.6, 'airhorn': 1.2, 'dundun': 2.2, 'ding': 1.2, 'bruh': 0.6, 'tick': 0.15,
-       'clop': 0.25, 'chalk': 0.5, 'card': 0.25, 'leaves': 0.7, 'roll': 2.0, 'shimmer': 1.5, 'lowhit': 2.5}
-def hit(kind):
-    t = np.arange(int(SR * LEN[kind])) / SR; n = len(t); w = R.standard_normal(n)
+       'clop': 0.25, 'chalk': 0.5, 'card': 0.25, 'leaves': 0.7, 'roll': 2.0, 'shimmer': 1.5, 'lowhit': 2.5,
+       'explode': 2.6, 'ratchet': 1.0, 'click': 0.12, 'roar': 2.0, 'ignite': 1.4, 'crackle': 2.0, 'cannon': 1.5}
+def hit(kind, L=None):
+    t = np.arange(int(SR * (L or LEN[kind]))) / SR; n = len(t); w = R.standard_normal(n)
     if kind == 'clacks': o = np.zeros(n); [o.__setitem__(slice(a, a + 900), o[a:a + 900] + band(R.standard_normal(900), 1500, 7000) * np.exp(-np.arange(900) / 120)) for a in range(0, n - 900, int(SR * 0.09))]; return o
     if kind == 'clank': return sum(np.sin(2 * np.pi * f * t) for f in (420, 1130, 2210, 3470)) * np.exp(-t * 9) + band(w, 2000, 8000) * np.exp(-t * 60)
     if kind == 'fridge': return np.sin(2 * np.pi * 70 * t) * np.exp(-t * 14) + low(w, 400) * np.exp(-t * 25) * 0.8
@@ -136,9 +148,16 @@ def hit(kind):
     if kind == 'whoosh': return band(w, 300, 4000) * np.sin(np.pi * t / t[-1]) ** 2
     if kind == 'riser': return band(w, 500, 6000) * (t / t[-1]) ** 2 + np.sin(2 * np.pi * (200 * t + 300 * t * t)) * (t / t[-1]) ** 3 * 0.3
     if kind == 'pop': return np.sin(2 * np.pi * (900 * t - 1500 * t * t)) * np.exp(-t * 40)
+    if kind == 'explode': return np.tanh(3 * (low(w, 900) * np.exp(-t * 1.4) + np.sin(2 * np.pi * (45 * t - 8 * t * t)) * np.exp(-t * 1.0))) + band(w, 1500, 8000) * np.exp(-t * 6) * 0.4
+    if kind == 'ratchet': o = np.zeros(n); [o.__setitem__(slice(a, a + 700), o[a:a + 700] + band(R.standard_normal(700), 1800, 8000) * np.exp(-np.arange(700) / 90) + np.sin(2 * np.pi * 2400 * np.arange(700) / SR) * np.exp(-np.arange(700) / 70) * 0.4) for a in range(0, n - 700, int(SR * 0.075))]; return o
+    if kind == 'click': return band(w, 2000, 9000) * np.exp(-t * 160) + np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 90) * 0.6 + np.sin(2 * np.pi * 900 * t) * np.exp(-((t - 0.05) * 140) ** 2) * 0.5
+    if kind == 'roar': env = np.sin(np.pi * np.clip(t / t[-1], 0, 1)) ** 0.7; x = sum(np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, t[-1]], [38, 52]) * k) / SR) / k for k in (1, 2, 3, 5)); return (low(x, 500) + band(w, 150, 2500) * 0.9) * env
+    if kind == 'ignite': return low(w, 1200) * np.minimum(1, t / 0.04) * np.exp(-t * 2.2) + np.sin(2 * np.pi * (70 * t + 40 * t * t)) * np.exp(-t * 3) * 0.6
+    if kind == 'crackle': o = np.zeros(n); [o.__setitem__(slice(i, i + 300), o[i:i + 300] + band(R.standard_normal(300), 1500, 7000) * np.exp(-np.arange(300) / 50) * R.uniform(0.2, 1)) for i in R.integers(0, n - 300, n // 1500)]; return o + low(w, 400) * 0.15
+    if kind == 'cannon': return np.tanh(4 * (np.sin(2 * np.pi * (70 * t - 30 * t * t)) * np.exp(-t * 7) + low(w, 1500) * np.exp(-t * 14))) + band(w, 300, 3000) * np.exp(-t * 3) * 0.3
     if kind == 'sting': return sum(np.sin(2 * np.pi * f * t) for f in (220, 261.6, 329.6)) * np.exp(-t * 2.2) / 3
 for h in snd['hits']:
-    if 'synth' in h: x = hit(h['synth'])
+    if 'synth' in h: x = hit(h['synth'], h.get('len'))
     else:
         sr, x = wavfile.read(os.path.join(FX, h['file'])); x = x.astype(np.float64); x = x.mean(1) if x.ndim > 1 else x
         if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
@@ -150,7 +169,8 @@ wavfile.write(f'{work}/mix.wav', SR, (out * 32767).astype(np.int16))
 def ts(t): return f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
 ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', '', '[V4+ Styles]',
        'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-       'Style: C,Fredoka,84,&H00FFFFFF,&H00FFFFFF,&H50000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,2.5,2,80,80,330,1', '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
+       f"Style: C,Fredoka,{snd.get('capSize', 84)},&H00FFFFFF,&H00FFFFFF,&H50000000,&H64000000,-1,0,0,0,100,100,0,0,1,{snd.get('capOutline', 4)},{snd.get('capShadow', 2.5)},2,80,80,{snd.get('capMarginV', 330)},1",
+       f"Style: T,Fredoka,{snd.get('title', {}).get('size', 72)},&H00FFFFFF,&H00FFFFFF,&H50000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,3,8,70,70,0,1", '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
 POP = snd.get('captions') == 'pop'
 if POP:  # big pop-in captions: bounce in, emphasis words in yellow
     ass[[k for k, x in enumerate(ass) if x.startswith('Style:')][0]] = 'Style: C,Fredoka,108,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,4,2,60,60,420,1'
@@ -159,6 +179,8 @@ if POP:  # big pop-in captions: bounce in, emphasis words in yellow
 for c in cap:
     if POP: ass.append(f"Dialogue: 0,{ts(c['s'])},{ts(c['e'])},C,,0,0,0,,{{\\fscx60\\fscy60\\t(0,90,\\fscx118\\fscy118)\\t(90,170,\\fscx100\\fscy100)}}{paint(c['t'])}")
     else: ass.append(f"Dialogue: 0,{ts(c['s'])},{ts(c['e'])},C,,0,0,0,,{{\\fscx92\\fscy92\\t(0,70,\\fscx100\\fscy100)}}{c['t']}")
+if snd.get('title'):  # a title card at the top (\\N for line breaks), faded in and out: {text, from, to, y (fraction of height), size}
+    T_ = snd['title']; ass.append(f"Dialogue: 1,{ts(when(T_.get('from', 0)))},{ts(when(T_['to']))},T,,0,0,0,,{{\\an8\\pos(540,{int(1920 * T_.get('y', 0.16))})\\fad(150,350)}}{T_['text']}")
 open(f'{work}/captions.ass', 'w').write('\n'.join(ass) + '\n')
 fonts = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts'))
 PIC = f'{work}/picture.mp4'
