@@ -84,7 +84,7 @@
 <a href="skills/57-style-ios-widgets/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/57-style-ios-widgets.gif" width="23%" alt=""></a>
 </div>
 
-<details>
+<details open>
 <summary><b>Click here to browse all motion styles</b></summary>
 
 | # | Style | Preview | Signature moments | Works with |
@@ -130,7 +130,7 @@
 <a href="skills/107-graphics-tilted-page-ink-chain/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/107-graphics-tilted-page-ink-chain.gif" width="23%" alt=""></a>
 </div>
 
-<details>
+<details open>
 <summary><b>Click here to browse all motion graphics</b></summary>
 
 | # | Graphic | Preview | What it shows | You provide |
@@ -180,7 +180,7 @@
 <a href="skills/130-caption-whisper-blob/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/130-caption-whisper-blob.gif" width="23%" alt=""></a>
 </div>
 
-<details>
+<details open>
 <summary><b>Click here to browse all dynamic captions</b></summary>
 
 | # | Caption | Preview | Signature moments | Works with |

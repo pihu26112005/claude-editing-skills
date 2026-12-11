@@ -8,9 +8,9 @@ import edge_tts, numpy as np
 SR = 48000
 
 
-async def say(text, voice, rate):
+async def say(text, voice, rate, pitch="+0Hz"):
     audio, words = b"", []
-    async for m in edge_tts.Communicate(text, voice=voice, rate=rate, boundary="WordBoundary").stream():
+    async for m in edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary").stream():
         if m["type"] == "audio": audio += m["data"]
         elif m["type"] == "WordBoundary": words.append([m["offset"] / 1e7, (m["offset"] + m["duration"]) / 1e7])
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], input=audio, capture_output=True, check=True).stdout
@@ -22,8 +22,11 @@ async def main():
     s = json.load(open(reel / "script.json")); t = s.get("lead", 0.2)
     chunks, lines, words = [np.zeros(int(t * SR), np.float32)], {}, []
     for ln in s["lines"]:
-        a, w = await say(ln["text"], s["voice"], s.get("rate", "+0%"))
-        tok = ln["text"].split(); assert len(tok) == len(w), (tok, len(w))
+        a, w = await say(ln["text"], s["voice"], s.get("rate", "+0%"), s.get("pitch", "+0Hz"))
+        tok = ln["text"].split()
+        if "cap" in ln or len(tok) != len(w):  # captions in another script (e.g. Roman Hinglish over a Devanagari voice): spread the words over the line by length
+            tok = ln.get("cap", ln["text"]).split(); b0, e0 = w[0][0], w[-1][1]; L = [len(x) + 2 for x in tok]; c = np.cumsum([0] + L) / sum(L)
+            w = [[b0 + (e0 - b0) * c[i], b0 + (e0 - b0) * c[i + 1]] for i in range(len(tok))]
         loud = np.where(np.abs(a) > 0.012)[0]; i0 = max(0, loud[0] - int(.02 * SR)); i1 = min(len(a), loud[-1] + int(.06 * SR))
         a = a[i0:i1]; off = i0 / SR
         lines[ln["id"]] = {"start": round(t, 3), "end": round(t + len(a) / SR, 3)}

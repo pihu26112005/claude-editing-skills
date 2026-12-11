@@ -104,7 +104,7 @@ export class Actor {
     const r = this.bones.Root; r.position.x = this.bind.Root.p.x; r.position.z = this.bind.Root.p.z; this.face({});
     this.root.updateMatrixWorld(true); return this;
   }
-  at(x, y, z, yaw = 0) { this.root.position.set(x, y, z); this.root.rotation.y = yaw; this.root.updateMatrixWorld(true); return this; }
+  at(x, y, z, yaw = 0) { this.root.position.set(x, y, z); this.root.rotation.set(0, yaw, 0); this.root.updateMatrixWorld(true); return this; }
   face(w) { for (const m of this.meshes) if (m.morphTargetDictionary) { m.morphTargetInfluences.fill(0); m.short ??= Object.fromEntries(Object.entries(m.morphTargetDictionary).map(([k, i]) => [k.match(/(AK_\d\d|VI_\d\d)/)?.[1] ?? k, i])); for (const k in w) if (m.short[k] !== undefined) m.morphTargetInfluences[m.short[k]] = w[k]; } return this; }
   wpos(b, out = V()) { return this.bones[b].getWorldPosition(out); }
   // apply a world-space rotation to a bone
