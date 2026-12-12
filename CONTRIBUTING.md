@@ -5,7 +5,7 @@ Thanks for helping make Motion Graphics Skills better.
 ## Ways to help
 - **Report a bug:** open an issue with the skill name, what you asked, and what went wrong (a screenshot or short clip helps).
 - **Request a style:** open a "Style request" issue with a reference video or a description of the look.
-- **Fix a skill:** edit `skills/<folder>/SKILL.md` (and the matching `google_flow_prompts/<folder>/prompt.md`) and open a pull request.
+- **Fix a skill:** edit `skills/<folder>/SKILL.md` (and `google_flow_prompts/<folder>/prompt.md`, if the skill has one) and open a pull request.
 
 ## Pull requests
 1. Fork the repo and create a branch.
