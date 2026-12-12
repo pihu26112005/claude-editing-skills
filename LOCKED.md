@@ -3,9 +3,9 @@
 > **When this repo reaches 1,000 stars, every skill on this page unlocks automatically and lands here for free.**
 > Help it get there: [star the repo](https://github.com/pihu26112005/claude-editing-skills/stargazers).
 
-87 skills are previewed below. Their skill folders are not in this repo yet; click a name to watch it on the website.
+88 skills are previewed below. Their skill folders are not in this repo yet; click a name to watch it on the website.
 
-## AI Generated (7)
+## AI Generated (8)
 
 | # | Reel | Preview | What skill outputs | You provide |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@
 | 172 | [**3D Stickman Story**](https://motion-graphics-skills.vercel.app/ai-generated/3d-stickman-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/172-ai-3d-stickman-story.gif" width="240" alt="3D Stickman Story demo">](https://motion-graphics-skills.vercel.app/ai-generated/3d-stickman-story/) | Claude provides the **final reel** | a story or topic, or nothing |
 | 173 | [**Vox-Style Explainer**](https://motion-graphics-skills.vercel.app/ai-generated/vox-explainer/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/173-ai-vox-explainer.gif" width="240" alt="Vox-Style Explainer demo">](https://motion-graphics-skills.vercel.app/ai-generated/vox-explainer/) | Claude provides the **final reel** | a topic or question, or nothing |
 | 174 | [**Low Graphic Reel**](https://motion-graphics-skills.vercel.app/ai-generated/low-graphic-reel/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/174-ai-low-graphic-reel.gif" width="240" alt="Low Graphic Reel demo">](https://motion-graphics-skills.vercel.app/ai-generated/low-graphic-reel/) | Claude provides the **final reel** | a story or theme, or nothing |
+| 175 | [**2D Stickmen in 3D**](https://motion-graphics-skills.vercel.app/ai-generated/2d-stickmen-in-3d/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/175-ai-2d-stickmen-in-3d.gif" width="240" alt="2D Stickmen in 3D demo">](https://motion-graphics-skills.vercel.app/ai-generated/2d-stickmen-in-3d/) | Claude provides the **final reel** | a story or topic, or nothing |
 
 ## Motion Styles (25)
 

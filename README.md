@@ -221,7 +221,7 @@
 
 ### Locked skills
 
-**87 more skills are locked.** See their previews in [LOCKED.md](LOCKED.md).
+**88 more skills are locked.** See their previews in [LOCKED.md](LOCKED.md).
 
 ---
 
