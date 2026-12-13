@@ -8,7 +8,7 @@
 
 <p>
 <img src="https://img.shields.io/badge/Claude-plugin-D97757?style=for-the-badge" alt="Claude plugin">
-<img src="https://img.shields.io/badge/skills-86-262624?style=for-the-badge" alt="skills">
+<img src="https://img.shields.io/badge/skills-88-262624?style=for-the-badge" alt="skills">
 <img src="https://img.shields.io/badge/Google_Flow-prompts-4285F4?style=for-the-badge" alt="Google Flow prompts">
 <img src="https://img.shields.io/badge/license-MIT-2f7d5b?style=for-the-badge" alt="MIT">
 <a href="https://github.com/pihu26112005/claude-editing-skills/stargazers"><img src="https://img.shields.io/github/stars/pihu26112005/claude-editing-skills?style=for-the-badge&color=D97757" alt="stars"></a>
@@ -52,6 +52,7 @@
 ### AI Generated
 
 <div align="center">
+<a href="skills/176-ai-maps-graphics-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/176-ai-maps-graphics-story.gif" width="23%" alt=""></a>
 <a href="skills/171-ai-90s-slapstick-cartoon/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="23%" alt=""></a>
 <a href="skills/170-ai-deadpan-3d-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="23%" alt=""></a>
 <a href="skills/169-ai-one-take-ink-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/169-ai-one-take-ink-story.gif" width="23%" alt=""></a>
@@ -70,6 +71,7 @@
 | 169 | [**One-Take Ink Story**](skills/169-ai-one-take-ink-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/169-ai-one-take-ink-story.gif" width="240" alt="One-Take Ink Story demo">](skills/169-ai-one-take-ink-story/#results) | Claude provides a **customized Google Flow prompt** | your storyline + 2 to 5 style screenshots |
 | 170 | [**Deadpan 3D Story**](skills/170-ai-deadpan-3d-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="240" alt="Deadpan 3D Story demo">](skills/170-ai-deadpan-3d-story/#results) | Claude provides the **final reel** | a topic, or nothing |
 | 171 | [**90s Slapstick Cartoon**](skills/171-ai-90s-slapstick-cartoon/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="240" alt="90s Slapstick Cartoon demo">](skills/171-ai-90s-slapstick-cartoon/#results) | Claude provides a **customized Google Flow prompt** | a story idea, or nothing |
+| 176 | [**Maps Graphics Story**](skills/176-ai-maps-graphics-story/) | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/176-ai-maps-graphics-story.gif" width="240" alt="Maps Graphics Story demo">](skills/176-ai-maps-graphics-story/#results) | Claude provides the **final reel** | a geography topic, or nothing |
 
 </details>
 
@@ -128,8 +130,8 @@
 <div align="center">
 <a href="skills/64-graphics-tabletop-card-fan/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/64-graphics-tabletop-card-fan.gif" width="23%" alt=""></a>
 <a href="skills/77-graphics-pop-up-post-card/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/77-graphics-pop-up-post-card.gif" width="23%" alt=""></a>
-<a href="skills/86-graphics-macro-screen-query-pan/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/86-graphics-macro-screen-query-pan.gif" width="23%" alt=""></a>
-<a href="skills/107-graphics-tilted-page-ink-chain/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/107-graphics-tilted-page-ink-chain.gif" width="23%" alt=""></a>
+<a href="skills/90-graphics-parchment-headline-desk/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/90-graphics-parchment-headline-desk.gif" width="23%" alt=""></a>
+<a href="skills/108-graphics-highlight-snippet-flicker/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/108-graphics-highlight-snippet-flicker.gif" width="23%" alt=""></a>
 </div>
 
 <details open>
