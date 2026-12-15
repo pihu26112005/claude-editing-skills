@@ -8,7 +8,7 @@
 
 <p>
 <img src="https://img.shields.io/badge/Claude-plugin-D97757?style=for-the-badge" alt="Claude plugin">
-<img src="https://img.shields.io/badge/skills-88-262624?style=for-the-badge" alt="skills">
+<img src="https://img.shields.io/badge/skills-89-262624?style=for-the-badge" alt="skills">
 <img src="https://img.shields.io/badge/Google_Flow-prompts-4285F4?style=for-the-badge" alt="Google Flow prompts">
 <img src="https://img.shields.io/badge/license-MIT-2f7d5b?style=for-the-badge" alt="MIT">
 <a href="https://github.com/pihu26112005/claude-editing-skills/stargazers"><img src="https://img.shields.io/github/stars/pihu26112005/claude-editing-skills?style=for-the-badge&color=D97757" alt="stars"></a>
@@ -56,7 +56,7 @@ Four categories. Click a preview to open the skill; every skill is one folder, `
 
 > **Use Claude to generate trending reels: the styles that got millions of views on YouTube and Instagram, made directly from your story.**
 
-<table><tr><td align="center" width="25%"><a href="skills/176-ai-maps-graphics-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/176-ai-maps-graphics-story.gif" width="100%" alt=""></a></td><td align="center" width="25%"><a href="skills/171-ai-90s-slapstick-cartoon/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="100%" alt=""></a></td><td align="center" width="25%"><a href="skills/170-ai-deadpan-3d-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="100%" alt=""></a></td><td align="center" width="25%"><a href="skills/169-ai-one-take-ink-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/169-ai-one-take-ink-story.gif" width="100%" alt=""></a></td></tr></table>
+<table><tr><td align="center" width="25%"><a href="skills/178-ai-flat-stickmen-reels/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/178-ai-flat-stickmen-reels.gif" width="100%" alt=""></a></td><td align="center" width="25%"><a href="skills/176-ai-maps-graphics-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/176-ai-maps-graphics-story.gif" width="100%" alt=""></a></td><td align="center" width="25%"><a href="skills/171-ai-90s-slapstick-cartoon/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="100%" alt=""></a></td><td align="center" width="25%"><a href="skills/170-ai-deadpan-3d-story/"><img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="100%" alt=""></a></td></tr></table>
 
 <details open>
 <summary><b>Click here to browse all AI generated skills</b></summary>
@@ -71,6 +71,7 @@ Four categories. Click a preview to open the skill; every skill is one folder, `
 | 170 | [**Deadpan 3D Story**](skills/170-ai-deadpan-3d-story/)<br><sub>[Open on the website](https://motion-graphics-skills.vercel.app/ai-generated/deadpan-3d-story/)</sub> | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/170-ai-deadpan-3d-story.gif" width="240" alt="Deadpan 3D Story demo">](skills/170-ai-deadpan-3d-story/#results) | Claude provides the **final reel** | a topic, or nothing |
 | 171 | [**90s Slapstick Cartoon**](skills/171-ai-90s-slapstick-cartoon/)<br><sub>[Open on the website](https://motion-graphics-skills.vercel.app/ai-generated/90s-slapstick-cartoon/)</sub> | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/171-ai-90s-slapstick-cartoon.gif" width="240" alt="90s Slapstick Cartoon demo">](skills/171-ai-90s-slapstick-cartoon/#results) | Claude provides a **customized Google Flow prompt** | a story idea, or nothing |
 | 176 | [**Maps Graphics Story**](skills/176-ai-maps-graphics-story/)<br><sub>[Open on the website](https://motion-graphics-skills.vercel.app/ai-generated/maps-graphics-story/)</sub> | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/176-ai-maps-graphics-story.gif" width="240" alt="Maps Graphics Story demo">](skills/176-ai-maps-graphics-story/#results) | Claude provides the **final reel** | a geography topic, or nothing |
+| 178 | [**Flat Stickmen Reels**](skills/178-ai-flat-stickmen-reels/)<br><sub>[Open on the website](https://motion-graphics-skills.vercel.app/ai-generated/flat-stickmen-reels/)</sub> | [<img src="https://raw.githubusercontent.com/pihu26112005/motion-graphics-skills-media/main/gifs/178-ai-flat-stickmen-reels.gif" width="240" alt="Flat Stickmen Reels demo">](skills/178-ai-flat-stickmen-reels/#results) | Claude provides the **final reel** | a story idea, or nothing |
 
 </details>
 
