@@ -1,6 +1,6 @@
 ---
 name: "171-ai-90s-slapstick-cartoon"
-description: "Turns a story idea (or nothing) into Google Flow prompts for a wordless 1990s TV-cartoon chase short: a lanky scheming hunter, a small smug target, an escalating chain of slapstick gags (smear-frame chases, ramp jumps, swaps, water blasts, dizzy stars) and an iris-out ending, in bold ink outlines, flat cel colour and watercolour backgrounds. Writes one ready-to-paste prompt per 8-second clip with locked cast and style text; can also drive the user's own Google Flow to generate and join the clips. Use when the user wants a retro cartoon, a Saturday-morning style chase, a slapstick animal short, or Flow/Veo prompts for a classic 2D cartoon."
+description: "Turns a story idea (or nothing) into Google Flow prompts for a wordless 1990s TV-cartoon chase short: a lanky scheming hunter, a small smug target, an escalating chain of slapstick gags (smear-frame chases, ramp jumps, swaps, water blasts, dizzy stars) and an iris-out ending, in bold ink outlines, flat cel colour and watercolour backgrounds. Writes one ready-to-paste prompt per 8-second clip with locked cast and style text; can also drive the user's own Google Flow to generate and join the clips. Use when the user wants a retro cartoon, a Saturday-morning style chase, a slapstick animal short, or Flow/Veo prompts for a classic 2D cartoon. Also fits requests for a Tom and Jerry or Looney Tunes style chase cartoon with original characters (not affiliated with either)."
 ---
 
 # 171 · 90s Slapstick Cartoon

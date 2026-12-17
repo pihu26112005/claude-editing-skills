@@ -1,6 +1,6 @@
 ---
 name: "169-ai-one-take-ink-story"
-description: "Turns the user's storyline into detailed Google Flow prompts for an adult hand-inked 2D cartoon short that plays as one unbroken camera flight: the camera zooms through an eye, a tooth gleam, a coin or a flame and comes out in the next scene, with caricature characters, a dry narrator and yellow captions. Asks for the story and a few style screenshots, then delivers one prompt per 15 seconds. Use when the user wants a viral storytelling cartoon, an inked true-story or legend short, seamless zoom-through transitions, or Flow/Veo prompts for a one-take animated story."
+description: "Turns the user's storyline into detailed Google Flow prompts for an adult hand-inked 2D cartoon short that plays as one unbroken camera flight: the camera zooms through an eye, a tooth gleam, a coin or a flame and comes out in the next scene, with caricature characters, a dry narrator and yellow captions. Asks for the story and a few style screenshots, then delivers one prompt per 15 seconds. Use when the user wants a viral storytelling cartoon, an inked true-story or legend short, seamless zoom-through transitions, or Flow/Veo prompts for a one-take animated story. Also fits requests for Zelva Studio style animation: Zelva-style inked history, legend or survival stories (look only, not affiliated with Zelva Studio)."
 ---
 
 # 169 · One-Take Ink Story

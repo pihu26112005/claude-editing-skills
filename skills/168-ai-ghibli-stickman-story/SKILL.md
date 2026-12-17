@@ -1,6 +1,6 @@
 ---
 name: "168-ai-ghibli-stickman-story"
-description: "Turns a story idea (or just a topic, or nothing) into a short Studio-Ghibli-style stick-figure film: hand-painted gouache scenery, flat cel colour, a simple ink stick-figure hero, told wordlessly through action in 8-second clips with locked character and style text. The user picks the output: the complete Google Flow / Veo prompt pack to paste themselves, or Claude generates the clips in the user's own Flow (or a connected video tool) and assembles the finished film. Use when the user wants a Ghibli-style animated short, a stickman story video, a painted adventure reel, or Flow/Veo prompts for a consistent cartoon character across clips."
+description: "Turns a story idea (or just a topic, or nothing) into a short Studio-Ghibli-style stick-figure film: hand-painted gouache scenery, flat cel colour, a simple ink stick-figure hero, told wordlessly through action in 8-second clips with locked character and style text. The user picks the output: the complete Google Flow / Veo prompt pack to paste themselves, or Claude generates the clips in the user's own Flow (or a connected video tool) and assembles the finished film. Use when the user wants a Ghibli-style animated short, a stickman story video, a painted adventure reel, or Flow/Veo prompts for a consistent cartoon character across clips. Also fits requests for a Studio Ghibli style AI video or Ghibli stickman animation (look only, not affiliated with Studio Ghibli)."
 ---
 
 # 168 · Ghibli Stickman Story
